@@ -6,10 +6,10 @@ button,header a{font:normal 26px/1 Jersey,monospace;background:#120f29ed;border:
 button:hover,a:hover,button:focus-visible,a:focus-visible{color:#ffdc81;border-color:#ffd373;outline-color:#fff}
 main{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 6vw 6vh;gap:28px;position:relative;isolation:isolate}
 main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09071ae6,transparent 25%),linear-gradient(90deg,#09061bee,#100c2ebf 27%,transparent 55%),url(../Images/vallee.png) 72% center/cover}
-header,nav,.life{display:flex;align-items:center;gap:16px}
+header,nav,.life,#actions{display:flex;align-items:center;gap:16px}
 .life{margin-right:auto;gap:9px;filter:drop-shadow(0 3px #16091c)}
 i{width:34px;aspect-ratio:11/10;background:linear-gradient(#fff4d8 0 0) 23% 24%/18% 20% no-repeat,linear-gradient(#ff6676 20%,#fa354c 20% 60%,#bc123e 60%);clip-path:polygon(0 20%,9% 20%,9% 10%,18% 10%,18% 0,36% 0,36% 10%,45% 10%,45% 20%,55% 20%,55% 10%,64% 10%,64% 0,82% 0,82% 10%,91% 10%,91% 20%,100% 20%,100% 50%,91% 50%,91% 60%,82% 60%,82% 70%,73% 70%,73% 80%,64% 80%,64% 90%,55% 90%,55% 100%,45% 100%,45% 90%,36% 90%,36% 80%,27% 80%,27% 70%,18% 70%,18% 60%,9% 60%,9% 50%,0 50%)}
-#sound,form button{padding:0;width:48px}
+#sound,#home{padding:0;width:48px}
 svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4}
 [aria-pressed=false] .on,[aria-pressed=true] .off,article{display:none}
 .hero{font-family:Jersey,monospace;text-shadow:0 3px #130924}
@@ -20,31 +20,21 @@ h1 span{display:block;color:#ffcf6a;text-shadow:0 .04em #b25b3c,0 .075em #170c2a
 .hero p,.stack{font-size:clamp(28px,2.7vw,50px);margin:0;line-height:1.04}
 .stack{font-size:clamp(25px,2.2vw,40px);color:#e2d7f6;margin-top:6px}
 b{font:14px Arial;vertical-align:middle;color:#ffcb6b;margin:0 6px}
-.start{margin-top:4vh;height:58px;background:#ffcd68;border:2px solid #ffe6a1;box-shadow:inset 0 -4px #eda347,0 4px #97482a,0 7px #160e25;color:#27162c;font-size:31px;padding:0 30px}
+.start{margin-top:4vh;height:58px;font-size:31px;padding:0 30px}
+.gold{background:#ffcd68;border:2px solid #ffe6a1;box-shadow:inset 0 -4px #eda347,0 4px #97482a,0 7px #160e25;color:#27162c}
 .start:before{content:"";border:9px solid transparent;border-left:14px solid;margin-right:-4px}
-.start:hover,.start:focus-visible{background:#ffdf87;color:#17132d}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw}
-nav button{height:clamp(80px,11vh,118px);font-size:clamp(26px,2.4vw,48px);gap:1.2vw;padding:0;position:relative;background:linear-gradient(#251e40f7,#110e28fa);border-color:#9587a9;box-shadow:inset 0 0 0 3px #100d25,inset 0 0 0 4px #504260,0 5px #07061a}
+.gold:hover,.gold:focus-visible{background:#ffdf87;color:#17132d}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1vw}
+nav button{height:clamp(80px,11vh,118px);font-size:clamp(23px,2vw,40px);gap:.6vw;padding:0;position:relative;background:linear-gradient(#251e40f7,#110e28fa);border-color:#9587a9;box-shadow:inset 0 0 0 3px #100d25,inset 0 0 0 4px #504260,0 5px #07061a}
 nav button:before,nav button:after{content:"";position:absolute;background:#d1b988;width:5px;height:5px;left:5px;top:5px}
 nav button:after{inset:auto 5px 5px auto}
-canvas{width:clamp(40px,3.8vw,72px);image-rendering:pixelated;filter:drop-shadow(2px 3px #09061a)}
-dialog{background:#17132e;color:inherit;width:min(640px,94%);padding:clamp(22px,4vw,44px);border:2px solid #ffd47d;box-shadow:inset 0 0 0 5px #17132e,inset 0 0 0 6px #645070}
-dialog::backdrop{background:#070419bc}
-body:has(dialog[open]){overflow:hidden}
-form{float:right;position:sticky;top:0}
-dialog h2{font:48px/.95 Jersey,monospace;margin:20px 0}
-dialog h3,dialog dt{color:#ffcf6a;margin:22px 0 0;font-weight:bold}
-dialog small{color:#d2c0f6}
-dd{margin:0}
-dialog a{display:block;padding:14px 0;border-bottom:1px solid #524364;overflow-wrap:anywhere}
-dialog a:after{content:" ↗";color:#ffd47d}
-#next{margin-top:30px}
+
 @media(min-aspect-ratio: 2/1){
  main:before{background-size:cover,cover,auto 100%;background-position:center,center,right center;background-repeat:no-repeat;mask-image:linear-gradient(to left,black 130vh,transparent 177vh)}
 }
 @media(max-aspect-ratio: 6/5){
  main:before{background:linear-gradient(0deg,#0d0a20 3%,transparent 38%),linear-gradient(90deg,#090721ed,transparent 72%),url(../Images/vallee.png) 88% center/cover}
- nav{grid-template-columns:1fr 1fr}
+
 }
 @media(max-width:700px){
  main{padding:22px 5vw 30px;gap:25px}
@@ -60,13 +50,13 @@ dialog a:after{content:" ↗";color:#ffd47d}
  .stack{font-size:5.6vw}
  .kicker{font-size:18px;letter-spacing:1px}
  .start{font-size:23px;padding:0 14px;height:44px}
- nav{gap:12px 8px}
- nav button{font-size:5.3vw;height:68px;gap:6px}
- canvas{width:8vw}
+ nav{gap:6px}
+
+
 }
 @page{size:A4;margin:13mm 16mm}
 @media print{
- main,dialog[open]{display:none}
+ main,#game{display:none}
  article{display:block}
  body{background:white;color:#182135;font:10pt/1.36 Arial}
  h1,h2,h3,p,dl{margin:0}
@@ -75,9 +65,10 @@ dialog a:after{content:" ↗";color:#ffd47d}
  h3{display:inline;font-size:10pt}
  h2{margin-bottom:4pt}
  article p{margin-bottom:6pt}
- body:has(dialog[open]){overflow:visible}
+
  small{color:#374478;margin-left:7pt}
  p{margin:2pt 0 4pt}
  dt{float:left;font-weight:bold;margin-right:8pt}
  #contact{margin:5pt 0;color:#353976;display:flex;justify-content:space-between}
 }
+

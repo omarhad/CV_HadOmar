@@ -1,0 +1,120 @@
+.boss-duel {
+  padding: clamp(10px, 1.4vw, 18px);
+  text-align: center;
+  font: normal 26px/1 Jersey, monospace;
+}
+.boss-arena {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(235px, 40vh, 360px);
+  border: 2px solid #665176;
+  background:
+    linear-gradient(#090723aa, #31154317 42%, #150c32a8 80%, #120923),
+    url(../Images/vallee.png) left 38% / max(152%, 680px) auto;
+}
+.boss-arena::before {
+  content: "";
+  position: absolute;
+  inset: 84% 0 0;
+  background: linear-gradient(#8c5883 10%, #473061 10% 27%, #21153d 27% 55%, #110d28 55%);
+  clip-path: polygon(0 0, 36% 0, 36% 8%, 38% 8%, 38% 24%, 40% 24%, 40% 72%, 42% 72%, 42% 100%, 53% 100%, 53% 55%, 56% 55%, 56% 12%, 58% 12%, 58% 0, 100% 0, 100% 100%, 0 100%);
+}
+.boss-gauges {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: clamp(6px, 1vw, 14px);
+  text-align: left;
+  font-size: clamp(18px, 2.2vw, 26px);
+}
+.boss-gauges > div {
+  width: min(46%, 350px);
+  padding: 5px 10px 8px;
+  background: #100d25e6;
+  border: 1px solid #89769a;
+  --hp: #58e8c2;
+}
+.boss-gauges > :last-child { --hp: #fb6479 }
+.boss-gauges span { float: right; color: var(--hp) }
+.boss-gauges progress {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  height: 12px;
+  appearance: none;
+  border: 0;
+  background: #433357;
+  accent-color: var(--hp);
+}
+.boss-gauges progress::-webkit-progress-bar { background: #433357 }
+.boss-gauges progress::-webkit-progress-value { background: var(--hp); box-shadow: inset 0 -4px #0e0a2644 }
+.boss-gauges progress::-moz-progress-bar { background: var(--hp); box-shadow: inset 0 -4px #0e0a2644 }
+.boss-actor {
+  position: absolute;
+  bottom: 14%;
+  width: 44%;
+  height: 56%;
+}
+.boss-player { left: 0 }
+.boss-enemy { right: 0; height: 61% }
+.boss-actor::before {
+  content: "";
+  position: absolute;
+  inset: 94% 29% -5%;
+  background: #0c061eab;
+  border-radius: 50%;
+}
+.boss-actor img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 3px 4px #0d092c);
+}
+.boss-player img { transform: scaleX(-1) }
+.boss-fallen { opacity: .22 }
+.boss-bolt {
+  position: absolute;
+  width: 10px;
+  aspect-ratio: 1;
+  background: #fff;
+  box-shadow: 0 0 0 4px, 0 0 14px 6px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.boss-hit {
+  position: absolute;
+  inset: 34% 0 auto;
+  color: #a4ffea;
+  text-shadow: 2px 3px #100920, 0 0 5px #140b28;
+  font-size: clamp(38px, 5vw, 60px);
+  animation: boss-hit 1s steps(12) forwards;
+}
+.boss-enemy .boss-hit { color: #ffcd72 }
+@keyframes boss-hit {
+  70% { opacity: 1 }
+  to { transform: translateY(-42px); opacity: 0 }
+}
+.boss-report { margin: 15px 0 }
+.boss-feedback { color: #d3c9e6; font: 16px/1.35 "Segoe UI", sans-serif }
+.boss-intent { margin-top: 6px; color: #ffda84; font-size: clamp(24px, 2.6vw, 36px) }
+.boss-actions { display: flex; gap: clamp(6px, 1vw, 16px); margin-bottom: 5px }
+.boss-actions button { flex: 1; padding: 8px 0; height: auto; min-height: 74px }
+.boss-actions small { display: block; margin-top: 4px; font-size: 21px; color: #d3c9e6 }
+.boss-icon { width: 44px; aspect-ratio: 1; background: url(../Images/objets.png) 0 0 / 400% }
+@media (max-width: 760px) {
+  .boss-duel { padding: 8px }
+  .boss-arena { height: clamp(202px, 34svh, 275px) }
+  .boss-actions button { flex-direction: column; font-size: clamp(18px, 5.2vw, 24px); gap: 5px; padding: 8px 2px }
+  .boss-actions small { font-size: clamp(16px, 4vw, 19px); text-wrap: balance }
+  .boss-icon { width: 38px }
+  .boss-feedback { font-size: 14px }
+  .boss-report { margin: 12px auto; text-wrap: balance }
+  .boss-gauges > div { width: 50%; padding: 4px }
+  .boss-gauges progress { height: 8px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boss-hit { display: none }
+}

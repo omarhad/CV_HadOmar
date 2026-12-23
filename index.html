@@ -6,38 +6,50 @@
   <title>Oussama Hadrami · Ingénieur logiciel full-stack Java / React</title>
   <meta name="description" content="CV interactif d’Oussama Hadrami. Plus de six ans de développement, de Java et React aux agents IA.">
   <link rel="stylesheet" href="Styles/Styles.css">
+  <link rel="stylesheet" href="Styles/jeu.css">
+  <link rel="stylesheet" href="Styles/talents.css">
+  <link rel="stylesheet" href="Styles/boss.css">
+  <script defer src="Js/aventure.js"></script>
+  <script defer src="Js/talents.js"></script>
+  <script defer src="Js/boss.js"></script>
   <script defer src="Js/script.js"></script>
 </head>
 <body>
-<main>
+<main id="title">
   <header>
     <div class="life" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="actions">
     <button id="sound" aria-label="Effets sonores" title="Effets sonores" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
     </button>
     <a class="pdf" href="CV-Oussama-Hadrami.pdf" download><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>CV en PDF</a>
+    </div>
   </header>
   <div class="hero">
-    <div class="kicker">Fiche de personnage</div>
+    <div class="kicker">CV interactif</div>
     <h1>Oussama <span>Hadrami</span></h1>
     <p>Ingénieur logiciel full-stack</p>
     <div class="stack">Java <b>◆</b> React <b>◆</b> IA</div>
-    <button class="start" data-open="profil">Voir mon profil</button>
+    <button class="start gold" data-page="carte">Explorer la carte</button>
   </div>
-  <nav aria-label="Rubriques du CV">
-    <button data-open="missions">Expériences</button>
-    <button data-open="talents">Compétences</button>
-    <button data-open="etudes">Formation</button>
-    <button data-open="contact">Contact</button>
-  </nav>
+  <nav aria-label="Rubriques du CV"></nav>
 </main>
-<dialog aria-labelledby="titre">
-  <form method="dialog"><button aria-label="Fermer" autofocus>×</button></form>
-  <div class="kicker" id="category"></div>
-  <h2 id="titre"></h2>
-  <div id="content"></div>
-  <button id="next"></button>
-</dialog>
+<div id="game" hidden>
+  <header>
+    <button id="home" title="Écran titre (Échap)" aria-label="Retour à l’accueil">
+      <svg viewBox="0 0 24 24"><path d="M2 12 12 3l10 9M5 10v11h5v-6h4v6h5V10"/></svg>
+    </button>
+    <div id="hud"></div>
+  </header>
+  <div class="heading">
+    <h2 id="page-title" tabindex="-1"></h2>
+    <span id="counter"></span>
+  </div>
+  <div id="screen" role="region" aria-labelledby="page-title"></div>
+  <nav aria-label="Menu de l’aventure"></nav>
+  <div id="notice" role="status"></div>
+</div>
+<noscript><style>#title{display:none}article{display:block;padding:1rem}article a{display:block}</style></noscript>
 <article>
   <h1>Oussama Hadrami</h1>
   <strong>Ingénieur logiciel full-stack · Java / React / IA</strong>

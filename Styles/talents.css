@@ -1,0 +1,169 @@
+.talent-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 33%, 430px);
+  gap: 20px;
+  --talent-gold: #ffd47d;
+}
+.talent-layout .talent-sky {
+  display: flex;
+  padding: 18px 10px 24px;
+  background:
+    radial-gradient(#ffe8b6 1px, transparent 1.5px) 25px 17px / 127px 143px,
+    radial-gradient(#ac96f2 1px, transparent 1.5px) 5px 43px / 191px 157px,
+    radial-gradient(#8676cb99 1px, transparent 1px) 15px 3px / 67px 79px,
+    radial-gradient(ellipse at 50% 12%, #52346e 0, transparent 35%),
+    radial-gradient(ellipse at 12% 100%, #4f243f 0, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, #133457 0, transparent 40%),
+    radial-gradient(ellipse at 88% 100%, #33175c 0, transparent 40%), #110f29;
+}
+.talent-nodes {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  min-height: clamp(405px, 56vh, 515px);
+}
+.talent-branch-0 { --accent: #ff9a57 }
+.talent-branch-1 { --accent: #52e5ee }
+.talent-branch-2 { --accent: #ba8bff }
+.talent-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+}
+.talent-lines.narrow { display: none }
+.talent-lines path {
+  stroke: color-mix(in srgb, var(--accent) 45%, #241b3d);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+.talent-lines .linked {
+  stroke: var(--talent-gold);
+  filter: drop-shadow(0 0 3px #ffae3980);
+}
+button.talent-node {
+  align-self: center;
+  position: relative;
+  top: -10%;
+  width: 100%;
+  height: min-content;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  --size: clamp(54px, 5vw, 72px);
+}
+.talent-node:first-of-type {
+  grid-column: 3 / span 2;
+  --accent: #ffcf6a;
+}
+.talent-node:nth-of-type(2) { grid-column: 1 / span 2 }
+.talent-node:nth-of-type(3),
+.talent-node:nth-of-type(4) { grid-column: span 2 }
+.talent-rune {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  background: radial-gradient(color-mix(in srgb, var(--accent) 19%, #181334), #100c23);
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 0 3px #0f0b20, 0 0 0 4px #655072, 0 5px 0 3px #100a20,
+    inset 0 0 0 3px #0d0a20, inset 0 0 0 4px #574675;
+}
+.talent-rune canvas {
+  width: 67%;
+  image-rendering: pixelated;
+}
+.talent-name {
+  position: absolute;
+  top: calc(100% + 10px);
+  color: #fff4db;
+  background: #120e27;
+  box-shadow: 0 0 6px 3px #120e27;
+  font: normal clamp(21px, 1.8vw, 26px)/1 Jersey, monospace;
+}
+.talent-node:is(:hover, :focus-visible, .linked, [aria-pressed=true]) .talent-rune {
+  border-color: var(--talent-gold);
+  outline: 1px solid var(--talent-gold);
+  outline-offset: 3px;
+}
+.talent-node:is(:hover, :focus-visible, [aria-pressed=true]) .talent-name { color: var(--talent-gold) }
+.talent-node[aria-pressed=true] .talent-rune {
+  background: radial-gradient(#97552a, #3b1e33);
+  filter: drop-shadow(0 0 12px #f6a538ae);
+}
+.talent-node[aria-pressed=true] .talent-rune::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -22px;
+  transform: rotate(45deg);
+  background: var(--talent-gold);
+  box-shadow: 0 0 0 3px #160d25, inset 0 0 0 2px #fff0c4;
+}
+.talent-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(20px, 2.2vw, 32px);
+  font: 16px/1.45 'Segoe UI', sans-serif;
+}
+.talent-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  border-bottom: 1px solid #625075;
+  padding-bottom: 18px;
+}
+.talent-heading canvas { width: 52px; image-rendering: pixelated }
+.talent-type {
+  color: var(--talent-gold);
+  text-transform: uppercase;
+  font: 20px/1 Jersey, monospace;
+  letter-spacing: 1.4px;
+  margin-bottom: 6px;
+}
+.talent-detail .talent-heading h3 {
+  font: normal clamp(32px, 3vw, 42px)/.95 Jersey, monospace;
+  margin: 0;
+  color: #fff4db;
+}
+.talent-detail p { margin: 0 }
+.talent-tools { color: #d3caed }
+.talent-detail button { margin-top: auto; width: 100% }
+
+@media (max-width: 990px) {
+  .talent-layout { grid-template-columns: 1fr }
+  .talent-nodes { min-height: 360px }
+  .talent-detail { gap: 16px }
+}
+@media (max-width: 600px) {
+  .talent-nodes {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    min-height: 370px;
+  }
+  .talent-lines.wide { display: none }
+  .talent-lines.narrow { display: block }
+  .talent-nodes button.talent-node {
+    --size: 44px;
+    grid-column: auto;
+  }
+  .talent-nodes button.talent-node:first-of-type { grid-column: 1 / -1 }
+  .talent-nodes button.talent-node:nth-of-type(2n+6) { grid-row: 4 }
+  .talent-node[aria-pressed=true] .talent-rune::before { display: none }
+  .talent-name { font-size: clamp(17px, 5.2vw, 21px); top: calc(100% + 7px) }
+  .talent-detail { padding: 18px; font-size: 15px }
+  .talent-heading { gap: 12px; padding-bottom: 14px }
+  .talent-heading canvas { width: 40px }
+}
